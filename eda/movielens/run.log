@@ -1,0 +1,127 @@
+nohup: ignoring input
+/data2/home/hjjung/research/eda/movielens/../common.py:910: UserWarning: Tight layout not applied. The bottom and top margins cannot be made large enough to accommodate all Axes decorations.
+  plt.tight_layout()
+/data2/home/hjjung/research/eda/movielens/../common.py:910: UserWarning: Tight layout not applied. The bottom and top margins cannot be made large enough to accommodate all Axes decorations.
+  plt.tight_layout()
+
+Loading MovieLens ml-1m data...
+  Reading data/MovieLens/ml-1m/ratings.dat...
+  Loaded 1,000,209 interactions
+
+============================================================
+  MovieLens_ml-1m — EDA
+============================================================
+
+[1] Global Level Analysis
+  Total: 1,000,209  Users: 6,040  Items: 3,706
+  Positive(>=4): 575,281 (57.5%)
+  Negative(<=2): 163,731 (16.4%)
+  Neutral(=3):   261,197 (26.1%)
+  Pos:Neg ratio = 3.5:1
+
+[2] User Level Analysis
+  Seq length/user: mean=165.6  median=96  P90=400  P95=556
+  Users with neg: 5,778 / 6,040 (95.7%)
+  Neg/user (all): mean=27.11  median=10
+  Neg/user (having): mean=28.34  median=10  P90=70
+
+[3] Temporal Level Analysis
+  Users with seq >= 10: 6,040
+  Neg position mean: 0.536  (pos: 0.482)
+  Gap after neg (median): 0.0 days
+  Next is positive: 34.3%
+  Next is negative: 37.5%
+  Activity (30d): before=7.9  after=139.2
+  30d churn rate: 0.5%
+  Avg rating: before=3.99  after=3.69
+  Neg users: avg interactions=170.9  avg rating=3.68  rating std=1.03
+  No-neg users: avg interactions=48.0  avg rating=4.27  rating std=0.67
+
+[4] Item Level Analysis
+  Items with any neg: 3,547 / 3,706 (95.7%)
+  Item neg ratio (mean): 25.94%
+
+[5] Negative Feedback Burst Analysis
+  Avg neg streak: 1.59  (single: 71.6%)
+  Transitions: neg->pos=34.3%  neg->neg=37.5%  neg->neu=28.2%
+
+[6] K-core Filtering Impact Analysis
+  k= 3: users=   6,040  items=  3,503  interactions=   999,917  neg_ratio=16.4%  users_with_neg=95.7%
+  k= 5: users=   6,040  items=  3,416  interactions=   999,611  neg_ratio=16.4%  users_with_neg=95.7%
+  k=10: users=   6,040  items=  3,260  interactions=   998,539  neg_ratio=16.3%  users_with_neg=95.6%
+  k=15: users=   6,040  items=  3,134  interactions=   997,037  neg_ratio=16.3%  users_with_neg=95.6%
+  k=20: users=   6,022  items=  3,043  interactions=   995,154  neg_ratio=16.3%  users_with_neg=95.6%
+
+  All results saved to eda/movielens/MovieLens_ml-1m/
+  Stats JSON: eda/movielens/MovieLens_ml-1m/eda_stats.json
+
+Loading MovieLens ml-32m data...
+  Reading data/MovieLens/ml-32m/ratings.csv...
+  ... 2,000,000 lines read
+  ... 4,000,000 lines read
+  ... 6,000,000 lines read
+  ... 8,000,000 lines read
+  ... 10,000,000 lines read
+  ... 12,000,000 lines read
+  ... 14,000,000 lines read
+  ... 16,000,000 lines read
+  ... 18,000,000 lines read
+  ... 20,000,000 lines read
+  ... 22,000,000 lines read
+  ... 24,000,000 lines read
+  ... 26,000,000 lines read
+  ... 28,000,000 lines read
+  ... 30,000,000 lines read
+  ... 32,000,000 lines read
+  ... 34,000,000 lines read
+  Loaded 32,000,204 interactions
+
+============================================================
+  MovieLens_ml-32m — EDA
+============================================================
+
+[1] Global Level Analysis
+  Total: 32,000,204  Users: 200,948  Items: 84,432
+  Positive(>=4): 15,938,231 (49.8%)
+  Negative(<=2): 4,031,492 (12.6%)
+  Neutral(=3):   6,054,990 (18.9%)
+  Pos:Neg ratio = 4.0:1
+
+[2] User Level Analysis
+  Seq length/user: mean=159.2  median=73  P90=364  P95=571
+  Users with neg: 172,588 / 200,948 (85.9%)
+  Neg/user (all): mean=20.06  median=5
+  Neg/user (having): mean=23.36  median=7  P90=50
+
+[3] Temporal Level Analysis
+  Users with seq >= 10: 200,948
+  Neg position mean: 0.518  (pos: 0.482)
+  Gap after neg (median): 0.0 days
+  Next is positive: 27.0%
+  Next is negative: 37.2%
+  Activity (30d): before=14.2  after=114.4
+  30d churn rate: 0.9%
+  Avg rating: before=3.92  after=3.60
+  Neg users: avg interactions=175.8  avg rating=3.62  rating std=0.97
+  No-neg users: avg interactions=58.6  avg rating=4.19  rating std=0.59
+
+[4] Item Level Analysis
+  Items with any neg: 55,523 / 84,432 (65.8%)
+  Item neg ratio (mean): 23.64%
+
+[5] Negative Feedback Burst Analysis
+  Avg neg streak: 1.58  (single: 72.7%)
+  Transitions: neg->pos=26.6%  neg->neg=37.1%  neg->neu=36.4%
+
+[6] K-core Filtering Impact Analysis
+  k= 3: users= 200,948  items= 55,420  interactions=31,960,787  neg_ratio=12.6%  users_with_neg=85.9%
+  k= 5: users= 200,948  items= 43,884  interactions=31,921,467  neg_ratio=12.6%  users_with_neg=85.9%
+  k=10: users= 200,947  items= 31,961  interactions=31,842,696  neg_ratio=12.5%  users_with_neg=85.9%
+  k=15: users= 200,941  items= 26,426  interactions=31,777,674  neg_ratio=12.5%  users_with_neg=85.8%
+  k=20: users= 200,763  items= 23,339  interactions=31,722,400  neg_ratio=12.5%  users_with_neg=85.8%
+
+  All results saved to eda/movielens/MovieLens_ml-32m/
+  Stats JSON: eda/movielens/MovieLens_ml-32m/eda_stats.json
+
+
+Done!

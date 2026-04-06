@@ -1,0 +1,7 @@
+data/
+checkpoints/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cursor/

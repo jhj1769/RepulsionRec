@@ -1,0 +1,32 @@
+data:
+  max_len: 200
+  neg_max_len: 50
+  processed_dir: data/processed/ml-1m-neg3
+eval:
+  full_ranking: true
+  ks:
+  - 5
+  - 10
+  - 20
+model:
+  dropout: 0.2
+  hidden_size: 64
+  num_heads: 2
+  num_layers: 2
+  repulsion:
+    adaptive_lambda: false
+    enabled: true
+    lambda_init: 0.2
+    penalty_type: max
+  share_item_emb: true
+train:
+  batch_size: 256
+  epochs: 200
+  log_interval: 10
+  loss_type: bce
+  lr: 0.001
+  num_neg_samples: 10
+  patience: 20
+  save_dir: checkpoints/exp_neg3_hardneg_maxpen/repulsion_max_lam0.2_seed42
+  seed: 42
+  weight_decay: 0.0

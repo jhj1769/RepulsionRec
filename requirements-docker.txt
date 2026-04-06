@@ -1,0 +1,5 @@
+# 베이스 이미지에 PyTorch(CUDA)가 포함되어 있으므로 torch는 제외
+pandas>=2.0.0
+numpy>=1.24.0
+pyyaml>=6.0
+tqdm>=4.65.0

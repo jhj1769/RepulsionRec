@@ -1,0 +1,70 @@
+nohup: ignoring input
+
+Loading Yelp data...
+  Extracting review JSON from tar...
+  Extracted.
+  ... 500,000 lines read
+  ... 1,000,000 lines read
+  ... 1,500,000 lines read
+  ... 2,000,000 lines read
+  ... 2,500,000 lines read
+  ... 3,000,000 lines read
+  ... 3,500,000 lines read
+  ... 4,000,000 lines read
+  ... 4,500,000 lines read
+  ... 5,000,000 lines read
+  ... 5,500,000 lines read
+  ... 6,000,000 lines read
+  ... 6,500,000 lines read
+  ... 7,000,000 lines read
+  Loaded 6,990,280 interactions
+
+============================================================
+  Yelp — EDA
+============================================================
+
+[1] Global Level Analysis
+  Total: 6,990,280  Users: 1,987,929  Items: 150,346
+  Positive(>=4): 4,684,545 (67.0%)
+  Negative(<=2): 1,613,801 (23.1%)
+  Neutral(=3):   691,934 (9.9%)
+  Pos:Neg ratio = 2.9:1
+
+[2] User Level Analysis
+  Seq length/user: mean=3.5  median=1  P90=6  P95=11
+  Users with neg: 871,242 / 1,987,929 (43.8%)
+  Neg/user (all): mean=0.81  median=0
+  Neg/user (having): mean=1.85  median=1  P90=3
+
+[3] Temporal Level Analysis
+  Users with seq >= 10: 117,370
+  Neg position mean: 0.500  (pos: 0.503)
+  Gap after neg (median): 27.0 days
+  Next is positive: 54.3%
+  Next is negative: 35.8%
+  Activity (30d): before=0.2  after=0.5
+  30d churn rate: 79.5%
+  Avg rating: before=4.42  after=3.74
+  Neg users: avg interactions=5.5  avg rating=2.22  rating std=0.86
+  No-neg users: avg interactions=1.9  avg rating=4.68  rating std=0.12
+
+[4] Item Level Analysis
+  Items with any neg: 129,491 / 150,346 (86.1%)
+  Item neg ratio (mean): 29.45%
+
+[5] Negative Feedback Burst Analysis
+  Avg neg streak: 1.30  (single: 80.4%)
+  Transitions: neg->pos=53.4%  neg->neg=36.7%  neg->neu=9.9%
+
+[6] K-core Filtering Impact Analysis
+  k= 3: users= 528,685  items=143,711  interactions= 5,197,755  neg_ratio=19.8%  users_with_neg=63.8%
+  k= 5: users= 277,631  items=112,394  interactions= 4,250,483  neg_ratio=18.4%  users_with_neg=72.7%
+  k=10: users=  99,011  items= 56,441  interactions= 2,762,098  neg_ratio=15.7%  users_with_neg=82.5%
+  k=15: users=  48,993  items= 34,298  interactions= 1,934,717  neg_ratio=13.7%  users_with_neg=86.4%
+  k=20: users=  27,999  items= 22,323  interactions= 1,389,662  neg_ratio=12.1%  users_with_neg=88.1%
+
+  All results saved to eda/yelp/Yelp/
+  Stats JSON: eda/yelp/Yelp/eda_stats.json
+
+
+Done!

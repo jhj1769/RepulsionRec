@@ -1,0 +1,49 @@
+# 사용법 (docker 디렉토리에서):
+#
+#   docker compose build
+#   docker compose up -d          # 셸 유지 (한 번 띄워 두고 안에서 반복 작업)
+#   docker compose exec research bash   # 이미 떠 있으면 다시 붙기
+#
+#   # 1) 전처리 (한 번)
+#   docker compose run --rm research python src/preprocess.py \
+#     --dataset ml-1m --input data/ml-1m --output_dir data/processed/ml-1m
+#
+#   # 2) 학습 — 베이스라인
+#   docker compose run --rm research python src/train.py --config configs/ml1m.yaml \
+#     --repulsion false --save_dir checkpoints/ml1m_baseline
+#
+#   # 3) 학습 — Repulsion
+#   docker compose run --rm research python src/train.py --config configs/ml1m.yaml \
+#     --repulsion true --save_dir checkpoints/ml1m_repulsion
+#
+#   # 4) 평가·비교
+#   docker compose run --rm research python src/evaluate.py \
+#     --checkpoint checkpoints/ml1m_baseline checkpoints/ml1m_repulsion
+#
+#   # 5) 다중 시드 test 집계 (mean ± std → checkpoints/eval_multiseed.json)
+#   docker compose exec research python src/eval_multiseed.py --device cuda
+#   # (컨테이너가 안 떠 있으면: docker compose run --rm research python src/eval_multiseed.py --device cuda)
+#
+# 일회성 실행(컨테이너 안 켜두고 싶지 않을 때):
+#   docker compose run --rm -it research bash
+
+services:
+  research:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: repulsion-sasrec:latest
+    container_name: repulsion-sasrec
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ../data:/research/data
+      - ../checkpoints:/research/checkpoints
+      - ../configs:/research/configs
+      - ../src:/research/src
+    working_dir: /research
+    stdin_open: true
+    tty: true
+    command: bash
+    shm_size: '2g'

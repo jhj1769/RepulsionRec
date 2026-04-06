@@ -1,0 +1,38 @@
+nohup: ignoring input
+
+Loading Goodreads data...
+  Reading data/Goodreads/goodreads_reviews_dedup.json.gz...
+  ... 1,029,847 lines scanned
+  ... 2,074,598 lines scanned
+  ... 3,104,862 lines scanned
+  ... 4,133,913 lines scanned
+  ... 5,165,543 lines scanned
+  ... 6,203,885 lines scanned
+  ... 7,238,805 lines scanned
+  ... 8,273,201 lines scanned
+  ... 9,311,061 lines scanned
+Traceback (most recent call last):
+  File "pandas/_libs/tslibs/conversion.pyx", line 326, in pandas._libs.tslibs.conversion._TSObject.ensure_reso
+  File "pandas/_libs/tslibs/np_datetime.pyx", line 683, in pandas._libs.tslibs.np_datetime.convert_reso
+OverflowError: result would overflow
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/data2/home/hjjung/research/eda/goodreads/run_eda.py", line 79, in <module>
+    main()
+  File "/data2/home/hjjung/research/eda/goodreads/run_eda.py", line 73, in main
+    df = load_goodreads(args.data_dir)
+  File "/data2/home/hjjung/research/eda/goodreads/run_eda.py", line 45, in load_goodreads
+    chunk['datetime'] = pd.to_datetime(chunk['date_added'],
+  File "/data2/home/hjjung/research/.venv/lib/python3.10/site-packages/pandas/core/tools/datetimes.py", line 1072, in to_datetime
+    values = convert_listlike(arg._values, format)
+  File "/data2/home/hjjung/research/.venv/lib/python3.10/site-packages/pandas/core/tools/datetimes.py", line 437, in _convert_listlike_datetimes
+    result, tz_parsed = objects_to_datetime64(
+  File "/data2/home/hjjung/research/.venv/lib/python3.10/site-packages/pandas/core/arrays/datetimes.py", line 2415, in objects_to_datetime64
+    result, tz_parsed = tslib.array_to_datetime(
+  File "pandas/_libs/tslib.pyx", line 412, in pandas._libs.tslib.array_to_datetime
+  File "pandas/_libs/tslib.pyx", line 596, in pandas._libs.tslib.array_to_datetime
+  File "pandas/_libs/tslib.pyx", line 571, in pandas._libs.tslib.array_to_datetime
+  File "pandas/_libs/tslibs/conversion.pyx", line 332, in pandas._libs.tslibs.conversion._TSObject.ensure_reso
+pandas._libs.tslibs.np_datetime.OutOfBoundsDatetime: Out of bounds nanosecond timestamp: Fri Jan 01 00:00:00 -0800 1092, at position 653826

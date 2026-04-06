@@ -1,0 +1,35 @@
+data:
+  raw_path: data/Movies_and_TV.jsonl
+  processed_dir: data/processed
+  min_count: 5
+  max_len: 50
+  neg_max_len: 20
+
+model:
+  hidden_size: 64
+  num_heads: 2
+  num_layers: 2
+  dropout: 0.2
+  share_item_emb: true
+  repulsion:
+    enabled: true
+    penalty_type: mean        # mean | max
+    lambda_init: 0.1
+    adaptive_lambda: true     # query-dependent dynamic lambda
+    time_decay: false
+
+train:
+  batch_size: 256
+  lr: 0.001
+  weight_decay: 0.0
+  epochs: 200
+  patience: 20
+  loss_type: bce              # bce | bpr
+  num_neg_samples: 1
+  seed: 42
+  log_interval: 50
+  save_dir: checkpoints
+
+eval:
+  ks: [5, 10, 20]
+  full_ranking: true

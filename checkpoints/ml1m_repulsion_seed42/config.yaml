@@ -1,0 +1,32 @@
+data:
+  processed_dir: data/processed/ml-1m
+  max_len: 200
+  neg_max_len: 50
+
+model:
+  hidden_size: 64
+  num_heads: 2
+  num_layers: 2
+  dropout: 0.2
+  share_item_emb: true
+  repulsion:
+    enabled: true
+    penalty_type: mean
+    lambda_init: 0.1
+    adaptive_lambda: true
+
+train:
+  batch_size: 256
+  lr: 0.001
+  weight_decay: 0.0
+  epochs: 200
+  patience: 20
+  loss_type: bce
+  num_neg_samples: 1
+  seed: 42
+  log_interval: 10
+  save_dir: checkpoints/ml1m_repulsion
+
+eval:
+  ks: [5, 10, 20]
+  full_ranking: true
